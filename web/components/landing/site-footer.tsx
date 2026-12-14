@@ -1,3 +1,4 @@
+import { guides } from '@/app/guides/guides';
 import { brand } from '@/lib/brand';
 import { BrandMark } from './brand-mark';
 import { SceneryPicture, sceneryDark } from './scenery-picture';
@@ -25,6 +26,10 @@ const columns = [
       { label: 'Contact', href: `mailto:${brand.contactEmail}` },
     ],
   },
+  {
+    title: 'Guides',
+    links: guides.map((guide) => ({ label: guide.short, href: `/guides/${guide.slug}` })),
+  },
 ];
 
 export function SiteFooter() {
@@ -42,7 +47,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
             {columns.map((column) => (
               <div key={column.title} className="flex flex-col">
                 <p className="text-sm font-semibold text-fg">{column.title}</p>
