@@ -13,3 +13,10 @@
 - [Privacy policy](https://folktender.com/privacy)
 - [Terms of use](https://folktender.com/terms)
 - [Refunds and cancelling](https://folktender.com/refunds)
+
+## Guides
+
+- [Folktender vs Kapa.ai (2026)](https://folktender.com/guides/folktender-vs-kapa-ai): where each one answers, what happens to bug reports, and prices
+- [Best Discord Bots That Answer Questions From Your Docs (2026)](https://folktender.com/guides/best-discord-bots-answer-questions-from-docs): six bots side by side
+- [How to Tell Discord Members When Their Bug Is Fixed](https://folktender.com/guides/tell-discord-members-when-bug-is-fixed)
+- [How to Turn Discord Bug Reports into GitHub Issues](https://folktender.com/guides/discord-bug-reports-to-github-issues)
