@@ -16,7 +16,7 @@ const STEP_NAMES: Record<SetupStep, string> = { channels: 'answer channels', doc
 
 const internalWorkspaces = (): Set<string> => new Set(env.ANALYTICS_INTERNAL_WORKSPACES.split(',').map((id) => id.trim()).filter(Boolean));
 
-async function send(ctx: Ctx, subject: string, text: string): Promise<boolean> {
+async function send(ctx: Ctx, kind: 'sign_up' | 'digest', subject: string, text: string): Promise<boolean> {
   if (!ctx.mailer || !env.OPERATOR_EMAIL) return false;
   const html = text
     .split('\n\n')
@@ -24,6 +24,8 @@ async function send(ctx: Ctx, subject: string, text: string): Promise<boolean> {
     .join('');
   try {
     await ctx.mailer.send({ to: env.OPERATOR_EMAIL, subject, text, html });
+    // The subject names who signed up, so the log keeps only that one went out.
+    logger.info({ kind }, 'operator email sent');
     return true;
   } catch (err) {
     logger.warn({ err: String(err) }, 'operator email failed');
@@ -39,7 +41,7 @@ export async function alertSignUp(ctx: Ctx, userId: string, method: string): Pro
   try {
     const user = await ctx.db.user.findUnique({ where: { id: userId }, select: { name: true, email: true } });
     if (!user || user.email === env.OPERATOR_EMAIL) return;
-    await send(ctx, `New ${brand.productName} sign-up: ${user.name}`, `${user.name} just signed up with ${method}.\n\n${shownEmail(user.email)}\n\nTomorrow's summary says how far their setup got.`);
+    await send(ctx, 'sign_up', `New ${brand.productName} sign-up: ${user.name}`, `${user.name} just signed up with ${method}.\n\n${shownEmail(user.email)}\n\nTomorrow's summary says how far their setup got.`);
   } catch (err) {
     logger.warn({ err: String(err) }, 'sign-up alert failed');
   }
@@ -92,6 +94,6 @@ export async function sendOperatorDigest(ctx: Ctx): Promise<number> {
   if (fresh.length) parts.push(`Signed up in the last day (${fresh.length}):`, ...fresh);
   if (stalled.length) parts.push(`Signed up the day before and still not set up (${stalled.length}):`, ...stalled);
   const subject = `${brand.productName}: ${fresh.length} new sign-up${fresh.length === 1 ? '' : 's'}${stalled.length ? `, ${stalled.length} stalled` : ''}`;
-  await send(ctx, subject, parts.join('\n\n'));
+  await send(ctx, 'digest', subject, parts.join('\n\n'));
   return fresh.length + stalled.length;
 }

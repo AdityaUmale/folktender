@@ -19,6 +19,8 @@ export const EVENTS = {
   workspace_created: ['community_type'],
   workspace_setup_completed: ['community_type'],
   workspace_activated: ['first_value', 'seconds_since_created'],
+  /** A setup step was opened. The wizard tells the API, so a browser that blocks analytics still counts. */
+  onboarding_step_viewed: ['step'],
   // Communities
   community_connected: [],
   community_removed: [],
@@ -95,6 +97,9 @@ export const EVENTS = {
 } as const satisfies Record<string, readonly string[]>;
 
 export type EventName = keyof typeof EVENTS;
+
+/** The setup wizard's screens, in order (web `components/onboarding/wizard-frame.tsx`). */
+export const ONBOARDING_STEPS = ['product', 'community', 'channels', 'docs', 'plan', 'done'] as const;
 type PropsOf<E extends EventName> = Partial<Record<(typeof EVENTS)[E][number], AnalyticsValue | undefined>>;
 
 /** Bump when an event's meaning changes, so old and new rows can be told apart. */

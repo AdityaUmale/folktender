@@ -26,7 +26,7 @@ import { defaultConnection, linkExistingIssue, setAlwaysCreate, showIssueOnCard 
 import { confirmMemory, deleteMemory, FACT_MAX_CHARS, learn, restoreMemory, undeleteMemory, updateMemoryContent } from '../core/memory';
 import { syncMemoryChecks } from '../core/memoryChecks';
 import { NOT_A_QUESTION, workspaceActivity } from '../core/activity';
-import { track, trackAudit } from '../core/analytics';
+import { ONBOARDING_STEPS, track, trackAudit } from '../core/analytics';
 import { workspaceInsights } from '../core/insights';
 import { cardCommunities, itemCommunities, messageCommunities } from '../core/origins';
 import { declineItem, markDone, markShipped } from '../core/shipping';
@@ -544,6 +544,19 @@ export function createApp(deps: ApiDeps) {
     const row = await ctx.db.user.findUnique({ where: { id: user.userId }, select: { createdAt: true } });
     const fresh = row && ctx.clock.now().getTime() - row.createdAt.getTime() < 86_400_000;
     if (fresh && Object.values(body).some(Boolean)) track(ctx, 'signup_attributed', { userId: user.userId, key: user.userId, props: body });
+    res.json({ ok: true });
+  }));
+
+  /**
+   * Which setup step someone opened, to see where setup stalls. The wizard reports it here and not
+   * through the browser's analytics, which some browsers block. A workspace is named only when the
+   * person is on its team.
+   */
+  r.post('/onboarding-step', wrap(async (req, res) => {
+    const user = await currentUser(req);
+    const body = z.object({ step: z.enum(ONBOARDING_STEPS), workspaceId: z.string().max(64).optional() }).parse(req.body ?? {});
+    const member = body.workspaceId ? await membership(ctx, body.workspaceId, user.userId) : null;
+    track(ctx, 'onboarding_step_viewed', { userId: user.userId, workspaceId: member?.workspaceId, props: { step: body.step } });
     res.json({ ok: true });
   }));
 

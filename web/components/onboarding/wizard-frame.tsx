@@ -1,15 +1,18 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 import { BrandMark } from '@/components/landing/brand-mark';
 import { Button } from '@/components/ui/button';
-import { track } from '@/lib/analytics';
+import { api } from '@/lib/api';
 import { brand } from '@/lib/brand';
 import { cn } from '@/lib/utils';
 
 /** The onboarding steps, in order: the frame's progress bar and "Step 2 of 5". */
 export const WIZARD_STEPS = ['Your product', 'Your community', 'Channels', 'Docs'] as const;
+/** What each step is called when it's counted (server `ONBOARDING_STEPS`). */
+const STEP_IDS: Record<string, string> = { 'Your product': 'product', 'Your community': 'community', Channels: 'channels', Docs: 'docs', Plan: 'plan' };
 
 /**
  * Onboarding's full-screen frame, after Linear's and Vercel's: no sidebar, one question per screen
@@ -49,10 +52,13 @@ export function WizardFrame({
   /** The steps in the progress bar; the wizard adds "Plan" when billing is on. */
   steps?: readonly string[];
 }) {
-  // Which onboarding step people reach, to see where setup stalls.
+  // Which onboarding step people reach, to see where setup stalls. Our own API counts it, because
+  // some browsers block the analytics script. A failure here changes nothing on the page.
+  const workspaceId = /^\/setup\/([^/]+)/.exec(usePathname() ?? '')?.[1];
+  const stepId = step === null ? 'done' : STEP_IDS[steps[step]];
   useEffect(() => {
-    track('onboarding_step_viewed', { step: step === null ? 'done' : steps[step] });
-  }, [step, steps]);
+    if (stepId) void api('/onboarding-step', { method: 'POST', body: { step: stepId, workspaceId } }).catch(() => null);
+  }, [stepId, workspaceId]);
   return (
     <div className="flex min-h-dvh flex-col bg-bg">
       <header className="flex h-16 shrink-0 items-center justify-between gap-4 px-4 sm:px-8">

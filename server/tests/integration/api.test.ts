@@ -46,6 +46,20 @@ describe('API auth and workspace scoping', () => {
     const app = createApp({ ctx: sim.ctx });
     await request(app).get('/api/w/00000000-0000-0000-0000-000000000000').set(as(sim.founder)).expect(404);
   });
+  it('counts a setup step for the person, and names a workspace only when they are on its team', async () => {
+    const app = createApp({ ctx: sim.ctx });
+    await request(app).post('/api/onboarding-step').send({ step: 'product' }).expect(401);
+    await request(app).get(`/api/w/${g.workspaceId}`).set(as(sim.founder)).expect(200);
+    const steps = () => sim.analytics.events.filter((e) => e.event === 'onboarding_step_viewed');
+    const before = steps().length;
+    await request(app).post('/api/onboarding-step').set(as(sim.founder)).send({ step: 'community', workspaceId: g.workspaceId }).expect(200);
+    await request(app).post('/api/onboarding-step').set(as('u-member')).send({ step: 'product', workspaceId: g.workspaceId }).expect(200);
+    await request(app).post('/api/onboarding-step').set(as(sim.founder)).send({ step: 'whatever I typed' }).expect(400);
+    const [mine, theirs] = steps().slice(before);
+    expect(steps()).toHaveLength(before + 2);
+    expect(mine).toMatchObject({ distinctId: `test-${sim.founder}`, workspaceId: g.workspaceId, properties: { step: 'community', actor_type: 'user' } });
+    expect(theirs).toMatchObject({ distinctId: 'test-u-member', workspaceId: null, properties: { step: 'product' } });
+  });
   it('lets the founder read and patch settings, validated', async () => {
     const app = createApp({ ctx: sim.ctx });
     const res = await request(app).get(`/api/w/${g.workspaceId}`).set(as(sim.founder)).expect(200);

@@ -57,7 +57,7 @@ The database stays the source of truth. PostHog is the analysis layer. Not in sc
 - **Session replay:** on for the landing page, sign-in and onboarding with inputs masked; off everywhere else in the dashboard. Check a real recording before production.
 - **Error tracking:** front-end exceptions on, with messages scrubbed of URLs and ids.
 
-Explicit browser events: `cta_clicked`, `pricing_viewed`, `sign_in_started`, `onboarding_step_viewed`, `onboarding_step_submitted`, `onboarding_validation_failed` (step id and a bounded reason only).
+Explicit browser events: `cta_clicked`, `pricing_viewed`, `sign_in_started`, `onboarding_step_submitted`, `onboarding_validation_failed` (step id and a bounded reason only). `onboarding_step_viewed` is not one of them: the wizard reports each step to the API (`POST /api/onboarding-step`), which sends it, so a browser that blocks the analytics script is still counted.
 
 ## 6. Server (`server/`)
 
