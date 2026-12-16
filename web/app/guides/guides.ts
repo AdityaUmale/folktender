@@ -1,6 +1,13 @@
 /** The published guides, newest first. The guides index, the sitemap and the home page footer read this list. `short` is the footer label. */
 export const guides = [
   {
+    slug: 'stop-answering-same-questions-discord',
+    title: 'How to Stop Answering the Same Questions in Discord',
+    short: 'Repeat questions in Discord',
+    description: 'Find the questions that keep coming back, answer each one once in your docs, put the answers where members look first, and let a bot handle the rest.',
+    updated: 'December 16, 2026',
+  },
+  {
     slug: 'folktender-vs-kapa-ai',
     title: 'Folktender vs Kapa.ai (2026)',
     short: 'Folktender vs Kapa.ai',

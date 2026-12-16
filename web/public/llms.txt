@@ -16,6 +16,7 @@
 
 ## Guides
 
+- [How to Stop Answering the Same Questions in Discord](https://folktender.com/guides/stop-answering-same-questions-discord): find the repeat questions, answer them once, and let a bot handle the rest
 - [Folktender vs Kapa.ai (2026)](https://folktender.com/guides/folktender-vs-kapa-ai): where each one answers, what happens to bug reports, and prices
 - [Best Discord Bots That Answer Questions From Your Docs (2026)](https://folktender.com/guides/best-discord-bots-answer-questions-from-docs): six bots side by side
 - [How to Tell Discord Members When Their Bug Is Fixed](https://folktender.com/guides/tell-discord-members-when-bug-is-fixed)
