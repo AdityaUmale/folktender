@@ -191,7 +191,7 @@ export default function BestDiscordDocsBotsPage() {
 
       <h2>Do you need a bot at all?</h2>
       <p>
-        My honest take: if you get a few questions a day and someone on the team answers within a few hours, you don’t need one yet. Pin an FAQ and move questions to a Forum channel. A bot starts to pay off when the same questions come in every day and nobody is
+        My honest take: if you get a few questions a day and someone on the team answers within a few hours, you don’t need one yet. Pin an FAQ and move questions to a Forum channel. Our guide on <Link href="/guides/stop-answering-same-questions-discord">how to stop answering the same questions in Discord</Link> has the steps. A bot starts to pay off when the same questions come in every day and nobody is
         online at night.
       </p>
 
