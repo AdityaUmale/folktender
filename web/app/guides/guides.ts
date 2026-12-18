@@ -1,6 +1,13 @@
 /** The published guides, newest first. The guides index, the sitemap and the home page footer read this list. `short` is the footer label. */
 export const guides = [
   {
+    slug: 'discord-bug-reports-to-linear',
+    title: 'How to Track Discord Bug Reports in Linear',
+    short: 'Discord bug reports in Linear',
+    description: 'Linear’s own Discord integration, Zapier, or a bot that files reports for you: what each one does, and who tells the reporter when the fix is live.',
+    updated: 'December 18, 2026',
+  },
+  {
     slug: 'stop-answering-same-questions-discord',
     title: 'How to Stop Answering the Same Questions in Discord',
     short: 'Repeat questions in Discord',

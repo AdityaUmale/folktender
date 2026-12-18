@@ -139,7 +139,10 @@ export default function DiscordBugReportsToGitHubPage() {
         Use Zapier or Make when reports already arrive in a fixed shape, like a form, and you only need them moved. Write your own bot if you want full control and have time to keep it running. Use Folktender when reports show up all over the server, the same questions come
         in every day, and you want reporters told when the fix ships.
       </p>
-      <p>Folktender can also file to Linear, Jira, GitLab, Asana or ClickUp, and works the same way in Slack and Telegram.</p>
+      <p>
+        Folktender can also file to Linear, Jira, GitLab, Asana or ClickUp, and works the same way in Slack and Telegram. Using Linear? See{' '}
+        <Link href="/guides/discord-bug-reports-to-linear">how to track Discord bug reports in Linear</Link>.
+      </p>
       <p>
         Comparing bots for answering questions too? Here’s our side-by-side list of <Link href="/guides/best-discord-bots-answer-questions-from-docs">Discord bots that answer questions from your docs</Link>.
       </p>

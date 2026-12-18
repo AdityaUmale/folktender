@@ -16,6 +16,7 @@
 
 ## Guides
 
+- [How to Track Discord Bug Reports in Linear](https://folktender.com/guides/discord-bug-reports-to-linear): Linear's Discord integration, Zapier, or a bot that files reports and tells reporters when the fix is live
 - [How to Stop Answering the Same Questions in Discord](https://folktender.com/guides/stop-answering-same-questions-discord): find the repeat questions, answer them once, and let a bot handle the rest
 - [Folktender vs Kapa.ai (2026)](https://folktender.com/guides/folktender-vs-kapa-ai): where each one answers, what happens to bug reports, and prices
 - [Best Discord Bots That Answer Questions From Your Docs (2026)](https://folktender.com/guides/best-discord-bots-answer-questions-from-docs): six bots side by side
