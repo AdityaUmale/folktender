@@ -1,6 +1,13 @@
 /** The published guides, newest first. The guides index, the sitemap and the home page footer read this list. `short` is the footer label. */
 export const guides = [
   {
+    slug: 'folktender-vs-inkeep',
+    title: 'Folktender vs Inkeep (2026)',
+    short: 'Folktender vs Inkeep',
+    description: 'An Inkeep alternative for Discord, Slack and Telegram communities, side by side: where each one answers, what happens to bug reports, what is open source, and what each costs.',
+    updated: 'December 21, 2026',
+  },
+  {
     slug: 'discord-bug-reports-to-linear',
     title: 'How to Track Discord Bug Reports in Linear',
     short: 'Discord bug reports in Linear',
