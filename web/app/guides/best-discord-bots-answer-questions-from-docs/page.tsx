@@ -137,7 +137,9 @@ export default function BestDiscordDocsBotsPage() {
       <p>
         Inkeep replies when @mentioned, and can auto-reply to new threads in the channels you choose. AI Draft Mode lets your team review an answer before it goes out. When it can’t help, escalation buttons let the member tag a person or a role.
       </p>
-      <p>Pick it if you want to build your own agents on the same platform and don’t mind a sales demo first.</p>
+      <p>
+        Pick it if you want to build your own agents on the same platform and don’t mind a sales demo first. <Link href="/guides/folktender-vs-inkeep">Folktender vs Inkeep</Link> compares the two in detail.
+      </p>
 
       <h2>Mava: a support inbox for Discord and Telegram</h2>
       <p>
