@@ -16,6 +16,7 @@
 
 ## Guides
 
+- [Telegram Support Bot That Answers From Your Docs](https://folktender.com/guides/telegram-support-bot): set up a bot in a Telegram group, why privacy mode hides messages, what happens to unanswered questions and bug reports
 - [Folktender vs Inkeep (2026)](https://folktender.com/guides/folktender-vs-inkeep): where each one answers, what happens to bug reports, open source and prices, plus Inkeep vs Kapa.ai
 - [How to Track Discord Bug Reports in Linear](https://folktender.com/guides/discord-bug-reports-to-linear): Linear's Discord integration, Zapier, or a bot that files reports and tells reporters when the fix is live
 - [How to Stop Answering the Same Questions in Discord](https://folktender.com/guides/stop-answering-same-questions-discord): find the repeat questions, answer them once, and let a bot handle the rest

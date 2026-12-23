@@ -133,7 +133,7 @@ export default function StopAnsweringSameQuestionsPage() {
         </li>
       </ul>
       <p>
-        It works the same in Slack and Telegram. And when the question is really a bug report, it files it in your issue tracker and later tells the member when the fix is out. See{' '}
+        It works the same in Slack and Telegram (see <Link href="/guides/telegram-support-bot">how to set up a Telegram support bot</Link>). And when the question is really a bug report, it files it in your issue tracker and later tells the member when the fix is out. See{' '}
         <Link href="/guides/tell-discord-members-when-bug-is-fixed">how it tells members their bug is fixed</Link>.
       </p>
 
