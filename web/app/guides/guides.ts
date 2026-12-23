@@ -1,6 +1,13 @@
 /** The published guides, newest first. The guides index, the sitemap and the home page footer read this list. `short` is the footer label. */
 export const guides = [
   {
+    slug: 'telegram-support-bot',
+    title: 'Telegram Support Bot That Answers From Your Docs',
+    short: 'Telegram support bot',
+    description: 'Set up a bot in your Telegram group that answers from your docs: let it read every message, add your docs, and decide who answers what it can’t.',
+    updated: 'December 23, 2026',
+  },
+  {
     slug: 'folktender-vs-inkeep',
     title: 'Folktender vs Inkeep (2026)',
     short: 'Folktender vs Inkeep',
