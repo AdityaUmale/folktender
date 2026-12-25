@@ -1,6 +1,13 @@
 /** The published guides, newest first. The guides index, the sitemap and the home page footer read this list. `short` is the footer label. */
 export const guides = [
   {
+    slug: 'discord-support-bot',
+    title: 'Discord Support Bot: Ticket Bot, AI Answers, or Both?',
+    short: 'Discord support bot',
+    description: 'Ticket bots open private tickets for your team. AI bots answer in public from your docs. What each one does, what it costs, and how to run both in one server.',
+    updated: 'December 25, 2026',
+  },
+  {
     slug: 'telegram-support-bot',
     title: 'Telegram Support Bot That Answers From Your Docs',
     short: 'Telegram support bot',
