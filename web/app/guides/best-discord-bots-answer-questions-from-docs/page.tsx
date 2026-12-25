@@ -145,7 +145,9 @@ export default function BestDiscordDocsBotsPage() {
       <p>
         Mava is a help desk first. Questions from Discord, Telegram, Slack, email and web chat land in one shared inbox, and its AI answers the ones it can. On the Growth plan it can also learn from your team’s past Discord replies.
       </p>
-      <p>Pick it if you run support like tickets and want people to pick up what the AI can’t answer.</p>
+      <p>
+        Pick it if you run support like tickets and want people to pick up what the AI can’t answer. Not sure you need tickets? See <Link href="/guides/discord-support-bot">ticket bots vs AI answers in Discord</Link>.
+      </p>
 
       <h2>CrawlChat: built for technical docs</h2>
       <p>
