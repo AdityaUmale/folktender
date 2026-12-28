@@ -161,7 +161,7 @@ export default function FolktenderVsInkeepPage() {
         posts in each of the three threads.
       </p>
       <p>
-        Our guides on <Link href="/guides/discord-bug-reports-to-linear">tracking Discord bug reports in Linear</Link> and <Link href="/guides/tell-discord-members-when-bug-is-fixed">telling members their bug is fixed</Link> cover the same steps without a bot.
+        Our guides on <Link href="/guides/discord-bug-reports-to-github-issues">turning Discord bug reports into GitHub issues</Link>, <Link href="/guides/discord-bug-reports-to-linear">tracking them in Linear</Link> and <Link href="/guides/tell-discord-members-when-bug-is-fixed">telling members their bug is fixed</Link> cover the same steps without a bot.
       </p>
 
       <h2>How does Inkeep compare with Kapa.ai for community support?</h2>
