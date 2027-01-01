@@ -142,6 +142,9 @@ export default function StopAnsweringSameQuestionsPage() {
         My honest take: if you get a few questions a day and someone replies within a few hours, no. A Server Guide, a help forum and good docs will cut most of them. A bot starts to pay off when the same questions come in every day, at night, and the team is answering
         instead of building.
       </p>
+      <p>
+        If you also need private tickets, see <Link href="/guides/discord-support-bot">ticket bots vs AI answer bots for Discord support</Link>.
+      </p>
 
       <h2>What does Folktender cost?</h2>
       <p>

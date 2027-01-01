@@ -163,7 +163,7 @@ export default function FolktenderVsKapaPage() {
       <h2>Is there an open source Kapa.ai alternative?</h2>
       <p>
         Folktender is open source under the AGPL. You can <a href={brand.sourceUrl}>read the code</a> before you add it to your server, or <a href={`${brand.sourceUrl}/blob/master/docs/self-hosting.md`}>run it on your own server</a> for free. The hosted plans
-        are for teams that don’t want to run it themselves.
+        are for teams that don’t want to run it themselves. For the other open source options and their licenses, see <Link href="/guides/open-source-kapa-ai-alternatives">open source Kapa.ai alternatives you can self-host</Link>.
       </p>
       <p>
         If you need a bot that answers on your docs site too, our list of <Link href="/guides/best-discord-bots-answer-questions-from-docs">Discord bots that answer questions from your docs</Link> compares six options, Kapa and Folktender included.

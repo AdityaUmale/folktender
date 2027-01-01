@@ -1,6 +1,13 @@
 /** The published guides, newest first. The guides index, the sitemap and the home page footer read this list. `short` is the footer label. */
 export const guides = [
   {
+    slug: 'open-source-kapa-ai-alternatives',
+    title: 'Open Source Kapa.ai Alternatives You Can Self-Host',
+    short: 'Open source Kapa.ai alternatives',
+    description: 'Kapa.ai isn’t open source. DocsGPT, Folktender and Answer Overflow are: their licenses, where each one answers, and how to self-host Folktender.',
+    updated: 'January 1, 2027',
+  },
+  {
     slug: 'discord-support-bot',
     title: 'Discord Support Bot: Ticket Bot, AI Answers, or Both?',
     short: 'Discord support bot',
