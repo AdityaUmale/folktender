@@ -16,6 +16,7 @@
 
 ## Guides
 
+- [Open Source Kapa.ai Alternatives You Can Self-Host](https://folktender.com/guides/open-source-kapa-ai-alternatives): DocsGPT, Folktender and Answer Overflow compared by license, where they answer and bug reports, plus how to self-host Folktender
 - [Discord Support Bot: Ticket Bot, AI Answers, or Both?](https://folktender.com/guides/discord-support-bot): what ticket bots and AI answer bots each do, prices, and how to run both in one server
 - [Telegram Support Bot That Answers From Your Docs](https://folktender.com/guides/telegram-support-bot): set up a bot in a Telegram group, why privacy mode hides messages, what happens to unanswered questions and bug reports
 - [Folktender vs Inkeep (2026)](https://folktender.com/guides/folktender-vs-inkeep): where each one answers, what happens to bug reports, open source and prices, plus Inkeep vs Kapa.ai
