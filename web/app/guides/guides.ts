@@ -59,8 +59,8 @@ export const guides = [
   {
     slug: 'discord-bug-reports-to-github-issues',
     short: 'Discord bug reports to GitHub',
-    title: 'How to Turn Discord Bug Reports into GitHub Issues',
-    description: 'Four ways to get bug reports out of your Discord chat and into GitHub issues, from copying by hand to a bot that files them for you.',
-    updated: 'December 7, 2026',
+    title: 'Discord Bot to Create GitHub Issues From Bug Reports',
+    description: 'The kinds of Discord bot that create GitHub issues, and how to get bug reports out of your chat without one: by hand, with Zapier or Make, or with your own /bug command.',
+    updated: 'December 28, 2026',
   },
 ];

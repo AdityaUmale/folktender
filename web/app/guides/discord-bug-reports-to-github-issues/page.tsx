@@ -10,7 +10,7 @@ const [team] = tiers;
 
 export const metadata: Metadata = {
   title: guide.title,
-  description: 'Copy them from a forum channel, connect Discord to GitHub with Zapier or Make, write a small bot, or add a bot that files issues for you. What each way costs you.',
+  description: 'Which Discord bots create GitHub issues from bug reports, and what each costs you. Plus how to do it without one: a forum channel, Zapier or Make, or your own /bug command.',
   alternates: { canonical: `/guides/${guide.slug}` },
   openGraph: { type: 'article', title: guide.title, url: `/guides/${guide.slug}` },
 };
@@ -20,7 +20,7 @@ const article = {
   '@type': 'Article',
   headline: guide.title,
   datePublished: '2026-12-07',
-  dateModified: '2026-12-07',
+  dateModified: '2026-12-28',
   author: { '@type': 'Person', name: 'Aditya Umale', jobTitle: 'Founder' },
   publisher: { '@id': `${site.url}/#organization` },
   mainEntityOfPage: `${site.url}/guides/${guide.slug}`,
@@ -63,6 +63,23 @@ export default function DiscordBugReportsToGitHubPage() {
         The GitHub side is the easy part. The hard part is that most reports never reach a bug channel. Someone mentions a crash in #general, halfway through another conversation, and it scrolls away.
       </p>
 
+      <h2>Is there a Discord bot that creates GitHub issues?</h2>
+      <p>
+        Yes, and there are three kinds. Open source bots give you a /bug command that you host yourself. Zapier or Make turn messages in one channel into issues. A hosted bot like Folktender reads your normal channels, spots bug reports and files them, with no command to learn.
+      </p>
+      <ul>
+        <li>
+          <strong>A command bot.</strong> A member types /bug, fills in a short form, and the bot opens the issue. Free, but you run it, and it only catches people who know the command.
+        </li>
+        <li>
+          <strong>Zapier or Make.</strong> No code. Every message in the channel you pick becomes an issue, including “same here” replies, unless you add filters. You pay per run.
+        </li>
+        <li>
+          <strong>Folktender.</strong> Files reports from any channel it reads, adds repeats to the open issue, and drafts a reply to the reporter when the issue closes. From {team.price} a month.
+        </li>
+      </ul>
+      <p>None of them can file a report nobody posts. If your members report bugs in DMs, ask them to post in the server instead.</p>
+
       <h2>What should a GitHub issue from a Discord report include?</h2>
       <p>A developer should be able to fix the bug without going back to Discord to ask. A good issue has:</p>
       <ul>
@@ -75,7 +92,7 @@ export default function DiscordBugReportsToGitHubPage() {
       </ul>
       <p>Most reports arrive with only the first item. Someone has to ask for the rest, ideally while the reporter is still online.</p>
 
-      <h2>How do you copy bug reports by hand without losing them?</h2>
+      <h2>How do you turn Discord bug reports into GitHub issues by hand?</h2>
       <ol className="ml-5 flex list-decimal flex-col gap-2">
         <li>Make a Forum channel called #bug-reports. Each report becomes its own post, so it can’t scroll away.</li>
         <li>Add tags such as New, Filed and Fixed, and require one on every post.</li>
